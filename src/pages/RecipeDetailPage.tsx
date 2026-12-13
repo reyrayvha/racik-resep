@@ -34,6 +34,12 @@ export function RecipeDetailPage() {
     typeof location.state?.from === 'string' && location.state.from.startsWith('/')
       ? location.state.from
       : '/resep';
+  const backLabel =
+    backTo === '/'
+      ? 'Kembali ke beranda'
+      : backTo.startsWith('/koleksi')
+        ? 'Kembali ke koleksi'
+        : 'Kembali ke daftar resep';
 
   useDocumentTitle(recipe?.name ?? (loading ? 'Memuat resep' : 'Resep tidak ditemukan'));
 
@@ -43,7 +49,7 @@ export function RecipeDetailPage() {
     <div className="container section">
       <Link to={backTo} className="back-link">
         <Icon name="chevronLeft" size={18} />
-        Kembali ke daftar resep
+        {backLabel}
       </Link>
 
       {loading && <SkeletonDetail />}

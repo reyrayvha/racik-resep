@@ -17,7 +17,7 @@ interface SearchBarProps {
 export function SearchBar({
   initialValue = '',
   onSearch,
-  placeholder = 'Cari resep, misalnya pasta atau curry',
+  placeholder = 'Contoh: pasta, curry',
   size = 'regular',
 }: SearchBarProps) {
   const [value, setValue] = useState(initialValue);

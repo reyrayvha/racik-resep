@@ -11,6 +11,8 @@
   --surface-2: #ecf3ef;
   --sage: #dce7e0;
   --border: #c5d5cb;
+  /* Batas komponen interaktif: minimal 3:1 terhadap latar (WCAG 1.4.11). */
+  --border-strong: #6f8579;
   --text: #17211d;
   --text-muted: #46564f;
   --primary: #1f4d3a;
@@ -45,6 +47,7 @@
   --surface-2: #1c3028;
   --sage: #24392f;
   --border: #33503f;
+  --border-strong: #628272;
   --text: #e6efea;
   --text-muted: #a9bdb3;
   --primary: #9fd6b8;
@@ -230,7 +233,7 @@ code {
 
 .button--quiet {
   background: transparent;
-  border-color: var(--border);
+  border-color: var(--border-strong);
   color: var(--text);
 }
 
@@ -257,7 +260,7 @@ code {
   width: 44px;
   height: 44px;
   border-radius: var(--radius-s);
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--border-strong);
   background: var(--surface);
   color: var(--text);
 }
@@ -403,6 +406,7 @@ code {
     padding: 0.75rem clamp(1rem, 4vw, 2rem) 1rem;
     background: var(--bg);
     border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 24px -12px rgb(0 0 0 / 0.25);
   }
 
   .site-nav.is-open {
@@ -461,7 +465,7 @@ code {
 
 .tiles {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
   margin: 0;
   padding: 6px;
@@ -516,8 +520,9 @@ code {
 .tile__name {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-size: clamp(0.82rem, 1.35vw, 1.15rem);
   line-height: 1.1;
+  overflow-wrap: break-word;
 }
 
 .tile__count {
@@ -532,7 +537,7 @@ code {
 
 @media (max-width: 420px) {
   .tiles {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .tile {
@@ -592,7 +597,7 @@ code {
   gap: 0.5rem;
   padding: 0.35rem;
   background: var(--surface);
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-m);
 }
 
@@ -660,8 +665,32 @@ code {
   border-radius: var(--radius-l);
 }
 
+.toolbar__panel {
+  display: grid;
+  gap: 1rem;
+}
+
 .toolbar__reset {
   justify-self: start;
+}
+
+.filters-toggle {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .filters-toggle {
+    display: inline-flex;
+    justify-self: start;
+  }
+
+  .toolbar__panel {
+    display: none;
+  }
+
+  .toolbar__panel.is-open {
+    display: grid;
+  }
 }
 
 .filters {
@@ -673,6 +702,12 @@ code {
 @media (max-width: 860px) {
   .filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .filters {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -694,7 +729,7 @@ code {
   width: 100%;
   min-height: 44px;
   padding: 0.5rem 0.7rem;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-s);
   background: var(--bg);
   color: var(--text);
@@ -807,12 +842,69 @@ code {
   gap: 0.3rem;
 }
 
+/* HP: kartu horizontal supaya beberapa resep terlihat sekaligus. */
+@media (max-width: 520px) {
+  .recipe-grid {
+    gap: 0.75rem;
+  }
+
+  .recipe-card {
+    flex-direction: row;
+  }
+
+  .recipe-card__media {
+    flex: none;
+    width: 116px;
+    aspect-ratio: auto;
+    min-height: 128px;
+  }
+
+  .recipe-card__body {
+    padding: 0.75rem 0.9rem;
+    gap: 0.2rem;
+  }
+
+  .recipe-card__title {
+    font-size: 1.08rem;
+  }
+
+  .recipe-card__cuisine,
+  .recipe-card__facts {
+    font-size: 0.85rem;
+  }
+
+  .recipe-card__facts {
+    gap: 0.25rem 0.75rem;
+    padding-top: 0.4rem;
+  }
+
+  .recipe-card .favorite--icon {
+    top: 0.4rem;
+    right: auto;
+    left: 0.4rem;
+  }
+
+  .skeleton-card {
+    display: flex;
+  }
+
+  .skeleton-card .skeleton--image {
+    width: 116px;
+    aspect-ratio: auto;
+    min-height: 128px;
+  }
+
+  .skeleton-card__body {
+    flex: 1;
+  }
+}
+
 .favorite {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--border-strong);
   background: var(--surface);
   color: var(--text-muted);
   font-weight: 700;
@@ -878,7 +970,7 @@ code {
   min-width: 44px;
   min-height: 44px;
   padding: 0.4rem 0.75rem;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-s);
   background: var(--surface);
   font-weight: 700;

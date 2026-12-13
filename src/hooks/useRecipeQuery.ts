@@ -15,7 +15,7 @@ export function useRecipeQuery() {
   const filters = useMemo(() => parseFilters(params), [params]);
 
   const update = useCallback(
-    (patch: FilterPatch) => {
+    (patch: FilterPatch, options: { replace?: boolean } = {}) => {
       const changesPage = 'page' in patch;
       setParams(
         (prev) => {
@@ -30,7 +30,8 @@ export function useRecipeQuery() {
           return next;
         },
         // Ganti halaman: gulir ke atas. Ubah filter: posisi gulir tetap.
-        { preventScrollReset: !changesPage },
+        // `replace` dipakai untuk koreksi otomatis supaya tidak menambah entri history.
+        { preventScrollReset: !changesPage || options.replace, replace: options.replace },
       );
     },
     [setParams],
