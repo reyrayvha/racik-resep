@@ -617,6 +617,7 @@ code {
 
 .search__input {
   flex: 1;
+  width: 100%;
   min-width: 0;
   min-height: 44px;
   border: 0;
@@ -657,6 +658,7 @@ code {
 
 .toolbar {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   margin-bottom: 1.75rem;
   padding: 1rem;

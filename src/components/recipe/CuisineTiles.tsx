@@ -17,7 +17,10 @@ export function CuisineTiles({ cuisines, limit = 8 }: CuisineTilesProps) {
             className="tile"
             to={`/resep?kategori=${encodeURIComponent(cuisine.value)}`}
           >
-            <span className="tile__name">{cuisineLabel(cuisine.value)}</span>
+            {/* Soft hyphen agar nama panjang dipenggal rapi di ubin kecil. */}
+            <span className="tile__name">
+              {cuisineLabel(cuisine.value).replace('Mediterania', 'Medi­terania')}
+            </span>
             <span className="tile__count">{cuisine.count} resep</span>
           </Link>
         </li>
