@@ -674,6 +674,22 @@ code {
   justify-self: start;
 }
 
+.toolbar__notice {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.link-button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .filters-toggle {
   display: none;
 }

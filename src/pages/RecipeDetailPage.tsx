@@ -31,7 +31,9 @@ export function RecipeDetailPage() {
   const { data: recipe, loading, error, reload } = useRecipe(id);
 
   const backTo =
-    typeof location.state?.from === 'string' && location.state.from.startsWith('/')
+    typeof location.state?.from === 'string' &&
+    location.state.from.startsWith('/') &&
+    !location.state.from.startsWith('//')
       ? location.state.from
       : '/resep';
   const backLabel =
@@ -171,7 +173,7 @@ function RecipeDetail({ recipe }: { recipe: Recipe }) {
           </div>
           <ul className="checklist">
             {recipe.ingredients.map((ingredient, index) => (
-              <li key={ingredient}>
+              <li key={`${index}-${ingredient}`}>
                 <label className="checklist__item">
                   <input
                     type="checkbox"
@@ -190,8 +192,8 @@ function RecipeDetail({ recipe }: { recipe: Recipe }) {
             Langkah memasak
           </h2>
           <ol className="steps">
-            {recipe.instructions.map((step) => (
-              <li key={step} className="steps__item">
+            {recipe.instructions.map((step, index) => (
+              <li key={`${index}-${step}`} className="steps__item">
                 {step}
               </li>
             ))}

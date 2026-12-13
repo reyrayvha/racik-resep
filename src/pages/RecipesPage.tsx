@@ -82,6 +82,14 @@ export function RecipesPage() {
         </button>
         <div id="panel-filter" className={`toolbar__panel${filtersOpen ? ' is-open' : ''}`}>
           <FilterBar filters={filters} facets={facets.data} onChange={update} />
+          {facets.error && !recipes.error && (
+            <p className="toolbar__notice" role="alert">
+              Pilihan filter gagal dimuat.{' '}
+              <button type="button" className="link-button" onClick={facets.reload}>
+                Muat ulang pilihan filter
+              </button>
+            </p>
+          )}
           {hasActiveFilters(filters) && (
             <button type="button" className="button button--quiet toolbar__reset" onClick={reset}>
               Hapus semua filter

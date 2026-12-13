@@ -9,9 +9,29 @@ function createId(): string {
     : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
 
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
+
+const isSummaryList = (v: unknown): v is RecipeSummary[] =>
+  Array.isArray(v) &&
+  v.every((r) => isObject(r) && typeof r.id === 'number' && typeof r.name === 'string');
+
+const isNoteList = (v: unknown): v is CookingNote[] =>
+  Array.isArray(v) &&
+  v.every(
+    (n) =>
+      isObject(n) &&
+      typeof n.id === 'string' &&
+      typeof n.recipeId === 'number' &&
+      typeof n.title === 'string' &&
+      typeof n.body === 'string',
+  );
+
+const EMPTY_FAVORITES: RecipeSummary[] = [];
+const EMPTY_NOTES: CookingNote[] = [];
+
 export function CollectionProvider({ children }: { children: ReactNode }) {
-  const [favorites, setFavorites] = useLocalStorage<RecipeSummary[]>('racik:favorit', []);
-  const [notes, setNotes] = useLocalStorage<CookingNote[]>('racik:catatan', []);
+  const [favorites, setFavorites] = useLocalStorage('racik:favorit', EMPTY_FAVORITES, isSummaryList);
+  const [notes, setNotes] = useLocalStorage('racik:catatan', EMPTY_NOTES, isNoteList);
 
   const isFavorite = useCallback(
     (id: number) => favorites.some((recipe) => recipe.id === id),

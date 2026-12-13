@@ -1,9 +1,22 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-function read<T>(key: string, fallback: T): T {
+/** Pemeriksa bentuk data: data rusak/lama di localStorage tidak boleh membuat aplikasi crash. */
+export type Validator<T> = (value: unknown) => value is T;
+
+function parse<T>(raw: string | null, fallback: T, isValid?: Validator<T>): T {
+  if (raw === null) return fallback;
   try {
-    const raw = window.localStorage.getItem(key);
-    return raw === null ? fallback : (JSON.parse(raw) as T);
+    const value: unknown = JSON.parse(raw);
+    if (isValid && !isValid(value)) return fallback;
+    return value as T;
+  } catch {
+    return fallback;
+  }
+}
+
+function read<T>(key: string, fallback: T, isValid?: Validator<T>): T {
+  try {
+    return parse(window.localStorage.getItem(key), fallback, isValid);
   } catch {
     return fallback;
   }
@@ -13,8 +26,10 @@ function read<T>(key: string, fallback: T): T {
  * useState yang tersimpan di localStorage.
  * Ikut diperbarui bila nilai yang sama diubah di tab lain.
  */
-export function useLocalStorage<T>(key: string, fallback: T) {
-  const [value, setValue] = useState<T>(() => read(key, fallback));
+export function useLocalStorage<T>(key: string, fallback: T, isValid?: Validator<T>) {
+  const [value, setValue] = useState<T>(() => read(key, fallback, isValid));
+  const fallbackRef = useRef(fallback);
+  const validRef = useRef(isValid);
 
   useEffect(() => {
     try {
@@ -26,13 +41,8 @@ export function useLocalStorage<T>(key: string, fallback: T) {
 
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
-      if (event.key === key && event.newValue !== null) {
-        try {
-          setValue(JSON.parse(event.newValue) as T);
-        } catch {
-          // Abaikan data rusak dari tab lain.
-        }
-      }
+      if (event.key !== key) return;
+      setValue(parse(event.newValue, fallbackRef.current, validRef.current));
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
